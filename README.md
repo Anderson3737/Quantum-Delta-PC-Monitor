@@ -1,54 +1,64 @@
-# Real Time PC Performance Monitoring in Taskbar
+Just run it as Administrator — no Python installation required.
+For a full installer with automatic startup, check the [Releases](#) section.
 
-Overlay minimalista para Windows 11 que muestra, sobre el taskbar, el uso y la
-temperatura de CPU/GPU y el uso de RAM en tiempo real. Sin bordes, sin barra de
-titulo, siempre visible.
+## Metrics
+- CPU: usage % and temperature (°C)
+- GPU: usage % and temperature (°C)
+- RAM: usage %
 
-## Metricas
-- CPU: % de uso y temperatura (°C)
-- GPU: % de uso y temperatura (°C)
-- RAM: % de uso
+Color thresholds: **white** normal → **yellow** (usage ≥60% / temp ≥70°C) →
+**red** (usage ≥85% / temp ≥85°C).
 
-Colores por umbral: **verde** normal -> **amarillo** (uso ≥60% / temp ≥70°C) ->
-**rojo** (uso ≥85% / temp ≥85°C).
+## Usage
+- **Right-click** the overlay bar to open Settings
+- **Double-click** the overlay bar to close it
+- **System tray icon** (near the clock) → double-click to show/hide the overlay
+- Right-click the tray icon for: Show/Hide, Settings, Exit
 
-## Requisitos
-- Windows 11 (tambien funciona en 10)
-- Python 3.x
-- `assets/LibreHardwareMonitor.dll` (o `LibreHardwareMonitorLib.dll`) para las temperaturas
-- **Ejecutar como Administrador** (sin admin, las temperaturas salen como `--`)
+## Requirements
+- Windows 11 (also works on Windows 10)
+- Administrator privileges (required to read temperatures)
+- `assets/LibreHardwareMonitorLib.dll` for CPU/GPU temperatures
+- .NET Runtime (included with Windows 11 by default)
 
-## Uso en desarrollo
+## Run from Source
 ```bat
 pip install -r requirements.txt
 ```
-Abre una terminal **como Administrador** y ejecuta:
+Open a terminal **as Administrator** and run:
 ```bat
 python main.py
 ```
-**Doble clic** sobre la barra para cerrarla.
 
-## Compilar a .exe
+## Build Executable
 ```bat
 build.bat
 ```
-El ejecutable queda en `dist\PCPerfMonitor.exe` y pide UAC (admin) al abrirse.
+The executable is output to `dist\QuantumDelta.exe` and will prompt UAC (admin) on launch.
 
-## Deteccion automatica de GPU
-| Fabricante | Fuente de datos      | Requiere admin |
-|-----------|----------------------|:--------------:|
-| NVIDIA    | pynvml (NVML)        | No             |
-| AMD       | LibreHardwareMonitor | Si             |
-| Intel     | LibreHardwareMonitor | Si             |
+## Automatic GPU Detection
+| Manufacturer | Data Source          | Requires Admin |
+|-------------|----------------------|:--------------:|
+| NVIDIA      | pynvml (NVML)        | No             |
+| AMD         | LibreHardwareMonitor | Yes            |
+| Intel       | LibreHardwareMonitor | Yes            |
 
-## Ajustes
-Todo se configura en **`utils/config.py`**: colores, umbrales, anclaje y
-desplazamiento sobre el taskbar, transparencia, fuente, intervalo de refresco y
-modo click-through.
+> **Note:** Integrated GPUs (iGPU) may show load % but temperature will
+> display as `--`. This is normal — iGPUs do not expose temperature sensors
+> via LibreHardwareMonitor.
 
-## Problemas comunes
-- **Las temperaturas salen `--`**: no estas como Administrador, o falta el DLL en `assets/`.
-- **El overlay queda detras del taskbar**: ya se reafirma "siempre encima" cada ciclo; si tu equipo lo tapa igualmente, sube `OFFSET_Y` en `config.py` para colocarlo justo encima del taskbar.
-- **`pynvml` falla al instalar**: prueba `pip install nvidia-ml-py` (provee el mismo modulo `pynvml`).
-- **El `.exe` no carga pythonnet**: recompila con `--collect-all pythonnet --collect-all clr_loader` (ver nota en `build.bat`).
-- **No puedo cerrarlo**: si activaste `CLICK_THROUGH=True`, el doble-clic no funciona; cierralo desde el Administrador de tareas.
+## Settings
+All settings are configurable via right-click on the overlay bar:
+colors, thresholds, position, transparency, font, refresh rate,
+border style, and corner radius. Settings are saved automatically.
+
+## Troubleshooting
+- **Temperatures show `--`**: run as Administrator, or verify the DLL is in `assets/`.
+- **Overlay hides on click**: make sure you are running as Administrator.
+- **Overlay appears behind taskbar**: increase `OFFSET_Y` in Settings → Position.
+- **`pynvml` fails to install**: try `pip install nvidia-ml-py` instead.
+- **`.exe` does not load pythonnet**: recompile with `--collect-all pythonnet --collect-all clr_loader` (see `build.bat`).
+- **Cannot close the overlay**: if `CLICK_THROUGH=True` is active, double-click won't work — kill it from Task Manager or use the tray icon Exit option.
+
+## Developed by
+**Anderson Santos** — Windows 11 · AMD Ryzen 9 9955HX · Quantum Delta
