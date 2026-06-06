@@ -1,5 +1,5 @@
 Just run it as Administrator — no Python installation required.
-For a full installer with automatic startup, check the [Releases](#) section.
+
 
 ## Metrics
 - CPU: usage % and temperature (°C)
