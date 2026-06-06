@@ -1,0 +1,6 @@
+﻿Installation complete!
+
+Please take a moment to read the "User Instructions.txt"
+file located in the installation folder — it contains
+important information on how to use and configure
+Quantum Delta PC Performance Monitor.

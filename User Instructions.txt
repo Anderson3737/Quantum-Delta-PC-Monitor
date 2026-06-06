@@ -1,0 +1,78 @@
+﻿========================================================
+  Quantum Delta PC Performance Monitor v1.0
+  Developed by Anderson Santos
+========================================================
+
+ABOUT THIS APPLICATION
+-----------------------
+Quantum Delta PC Performance Monitor is a lightweight,
+always-on-top overlay that displays real-time hardware
+performance metrics directly on your Windows 11 taskbar.
+It monitors CPU usage and temperature, GPU usage and
+temperature, and RAM usage — all in a sleek, minimal bar
+that stays visible without interrupting your workflow.
+Color-coded thresholds instantly alert you when your
+hardware is under heavy load or running hot.
+
+--------------------------------------------------------
+
+*** RIGHT-CLICK THE OVERLAY BAR TO ACCESS SETTINGS ***
+
+The settings panel lets you fully customize the monitor:
+colors, font, transparency, border style, position,
+refresh rate, and warning thresholds — all applied live.
+
+*** USE THE SYSTEM TRAY ICON TO SHOW OR HIDE THE OVERLAY ***
+
+Look for the Quantum Delta icon in the taskbar system tray
+(bottom-right corner, near the clock). Double-click it to
+toggle the overlay on or off instantly. Right-click the
+tray icon for the full menu: Show/Hide, Settings, and Exit.
+
+--------------------------------------------------------
+
+GPU DISPLAY — IMPORTANT NOTE
+------------------------------
+This monitor automatically detects your GPU and displays
+usage (load %) and temperature. However, please note:
+
+  - NVIDIA dedicated GPU: full support (usage + temperature)
+  - AMD dedicated GPU: full support (usage + temperature)
+  - Intel dedicated GPU: full support (usage + temperature)
+
+  * If your PC does not have a dedicated GPU, the monitor
+    will attempt to read your integrated GPU (iGPU) load %.
+    Temperature for integrated GPUs is NOT available and
+    will display as "--".
+
+  * If no GPU is detected at all, both GPU load and
+    temperature will display as "--". This is normal and
+    does not indicate an error.
+
+--------------------------------------------------------
+
+REQUIREMENTS
+-------------
+- Windows 11 (also compatible with Windows 10)
+- Administrator privileges (required to read temperatures)
+- .NET Runtime (included with Windows 11 by default)
+
+FIRST RUN
+----------
+The application launches automatically after installation
+if you selected the startup option during setup.
+It will also start automatically on every login — no UAC
+prompt required.
+
+If temperatures show "--", make sure the application is
+running as Administrator.
+
+UNINSTALL
+----------
+Go to Settings > Apps > Installed Apps, search for
+"Quantum Delta PC Performance Monitor" and click Uninstall.
+The startup task will be removed automatically.
+
+========================================================
+  Thank you for using Quantum Delta Performance Monitor
+========================================================
