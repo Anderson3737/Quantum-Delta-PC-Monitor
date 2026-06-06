@@ -1,5 +1,5 @@
 Just run it as Administrator — no Python installation required.
-
+Executable in the dist folder.
 
 ## Metrics
 - CPU: usage % and temperature (°C)
