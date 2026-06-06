@@ -1,10 +1,10 @@
-﻿# Virtual environment
+# Virtual environment
 .venv/
 .venv - Copy/
 
 # PyInstaller
 build/
-dist/
+
 *.spec
 
 # Claude Code
