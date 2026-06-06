@@ -61,5 +61,4 @@ border style, and corner radius. Settings are saved automatically.
 - **Cannot close the overlay**: if `CLICK_THROUGH=True` is active, double-click won't work — kill it from Task Manager or use the tray icon Exit option.
 
 ## Developed by
-**Anderson Santos** — Windows 11 · AMD Ryzen 9 9955HX · Quantum Delta
-
+**Anderson Santos**
