@@ -62,3 +62,4 @@ border style, and corner radius. Settings are saved automatically.
 
 ## Developed by
 **Anderson Santos** — Windows 11 · AMD Ryzen 9 9955HX · Quantum Delta
+
