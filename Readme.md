@@ -5,6 +5,7 @@ For a full installer with automatic startup, check the [Releases](#) section.
 - CPU: usage % and temperature (°C)
 - GPU: usage % and temperature (°C)
 - RAM: usage %
+- You can change the colors and values.
 
 Color thresholds: **white** normal → **yellow** (usage ≥60% / temp ≥70°C) →
 **red** (usage ≥85% / temp ≥85°C).
