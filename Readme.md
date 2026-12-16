@@ -1,5 +1,8 @@
-Just run it as Administrator — no Python installation required.
-Executable in the dist folder.
+# Quantum Delta PC Performance Monitor
+
+A real-time CPU, GPU and RAM overlay for Windows 11. Build the standalone executable
+with `build.bat` (see **Build Executable** below); it runs as Administrator with no
+Python installation required.
 
 ## Metrics
 - CPU: usage % and temperature (°C)
